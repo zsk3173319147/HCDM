@@ -2,7 +2,7 @@
 
 HCDM learns node representations from node features and hypergraph structure without using labels. It applies controlled noise to node embeddings and combines the decoder's hidden states at several noise levels. This PyTorch implementation supports **node classification** and **node clustering** on eight datasets.
 
-[Installation](#installation) · [Quick start](#quick-start) · [Datasets](#datasets) · [Evaluation](#evaluation) 
+[Installation](#installation) ·  [Datasets](#datasets) · [Evaluation](#evaluation) 
 
 ## Installation
 
@@ -25,22 +25,6 @@ python -m pip install torch-geometric==2.6.1 numpy==2.0.1 scipy==1.16.0 scikit-l
 
 For a CPU-only build, replace `cu118` with `cpu` in both URLs. For other builds, follow the [PyTorch](https://pytorch.org/get-started/previous-versions/) and [PyG](https://pytorch-geometric.readthedocs.io/en/2.6.1/install/installation.html) installation guides.
 
-## Quick start
-
-From the repository root, run one pretraining epoch on Cora-C with a single seed. This creates a separate `cora_quick.yaml` and leaves the benchmark configuration unchanged.
-
-```bash
-python -c "from pathlib import Path
-import yaml
-cfg = yaml.safe_load(Path('config/cora_c.yaml').read_text())
-cfg['environment']['seeds'] = [0]
-cfg['training']['epochs'] = 1
-Path('cora_quick.yaml').write_text(yaml.safe_dump(cfg))"
-python train.py --config cora_quick.yaml
-python cluster_train.py --config cora_quick.yaml
-```
-
-Each script trains its own model. `train.py` prints test accuracy over 20 splits. `cluster_train.py` prints ACC, NMI, ARI and macro-F1. Use this short run to check the pipeline and the dataset configurations below for full training.
 
 ## Datasets
 
