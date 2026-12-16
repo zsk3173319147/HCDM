@@ -10,7 +10,7 @@ from sklearn.preprocessing import normalize
 from sklearn.metrics import normalized_mutual_info_score, adjusted_rand_score, f1_score
 from scipy.optimize import linear_sum_assignment
 
-from model.data_loader import DatasetLoader
+from model.data_loder import DatasetLoader
 from model.model import LatentDiffusion 
 
 def set_seed(seed):

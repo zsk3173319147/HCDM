@@ -6,10 +6,9 @@ import numpy as np
 from torch_geometric.data import Data
 from easydict import EasyDict as edict
 
-from model.data_loader import DatasetLoader
+from model.data_loder import DatasetLoader
 from model.model import LatentDiffusion 
 from model.evaluation import linear_evaluation
-from analysis import diagnose_noise_schedule,calculate_cka
 
 def set_seed(seed):
     random.seed(seed)
