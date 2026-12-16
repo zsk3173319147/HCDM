@@ -97,15 +97,14 @@ class Denoising_Unet(nn.Module):
             
         h_t = self.mlp_middle(h_t)
 
-        out_hidden = []
         for l in range(self.num_layers):
             h_t = h_t + down_hidden[self.num_layers - l - 1]
             h_t = h_t + time_embed
             h_t, _ = self.up_layers[l](h_t, hyperedge_index, num_nodes, num_edges)
             h_t = self.act(h_t)
-            out_hidden.append(h_t)
-            
+
+        # Use the final up-path state [N, h] before the reconstruction head.
+        representation = h_t
         predicted_z0 = self.mlp_out(h_t)
-        representation = torch.cat(out_hidden, dim=-1)
 
         return predicted_z0, representation
