@@ -2,7 +2,7 @@
 
 HCDM learns node representations from node features and hypergraph structure without using labels. It applies controlled noise to node embeddings and combines the decoder's hidden states at several noise levels. This PyTorch implementation supports **node classification** and **node clustering** on eight datasets.
 
-[Installation](#installation) · [Quick start](#quick-start) · [Datasets](#datasets) · [Evaluation](#evaluation) · [Model](#model)
+[Installation](#installation) · [Quick start](#quick-start) · [Datasets](#datasets) · [Evaluation](#evaluation) 
 
 ## Installation
 
@@ -78,10 +78,3 @@ Set `environment.gpu` to a visible GPU index in the selected YAML file. Some con
 
 [cluster_train.py](cluster_train.py) normalizes each node embedding to unit length and runs K-means with the number of clusters set to the number of classes. Each seed uses 10 K-means runs with `n_init=10` per run. The script aligns cluster IDs to class labels by Hungarian matching for ACC and macro-F1, then reports the mean and standard deviation across seeds.
 
-## Model
-
-The [encoder](model/layer.py) passes messages from nodes to hyperedges and back. During training, [HCDM](model/model.py) perturbs the node embeddings at a sampled timestep and trains a hypergraph U-Net to recover the clean embeddings. A [structural loss](model/loss.py) encourages each node to match its incident hyperedges.
-
-At each selected timestep, HCDM takes the final hidden state of the [U-Net decoder](model/mlp_hgnn.py) just before the reconstruction head. It concatenates these states across time. With `K` timesteps and hidden width `h`, each node has `K × h` features.
-
-For Cora-C, the four zero-based indices in `evaluation.T_list = [10, 20, 25, 30]` and a hidden width of 512 give an embedding matrix of shape `[1434, 2048]`.
